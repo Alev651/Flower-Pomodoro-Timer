@@ -1,0 +1,137 @@
+.h1{
+    color: green;
+    text-align: center;
+}
+.h2{
+    color: green;
+    text-align: left;
+}
+body {
+    /* display: flex; */
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    line-height: 1.5;
+    min-height: 100vh;
+    background: #cce7c9;
+    flex-direction: column;
+    margin: 10rem;
+}
+/* for timer */
+.main {
+    background-color: #6cc7a4;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    padding: 10px 20px;
+    transition: transform 0.2s;
+    width: 500px;
+    height: 400px;
+    text-align: center;
+}
+
+.timer-circle {
+    border-radius: 50%;
+    width: 200px;
+    height: 200px;
+    margin: 20px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    color: crimson;
+    border: 8px solid #3498db;
+}
+
+.control-buttons {
+    margin-top: 75px;
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.control-buttons button {
+    background-color: hsl(129, 61%, 28%);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.control-buttons button:hover {
+    background-color: #266094;
+    transition: background-color 0.3s;
+}
+
+/* for dividing webpage into two columns */
+.row {
+  display: flex;
+}
+
+.column {
+  flex: 50%;
+  gap: 10px;
+  padding: 10px;
+}
+
+/* flex container for task input and radio buttons */
+.flex-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+/* for radio buttons assigned to work timer time */
+.radio {  
+    display: inline-flex;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.25);
+}
+
+.radio__input {
+    display: none;
+}
+
+.radio__label{
+    padding: 8px 14px;
+    font-size: 14px;
+    font-family: sans-serif;
+    color: #fff;
+    background-color: hsl(129, 61%, 28%);
+    cursor: pointer;
+    transition: background 0.1s;
+}
+
+.radio__label:not(:last-of-type) {
+    border-right: 1px solid hsl(129, 49%, 15%);
+}
+.radio__input:checked + .radio__label {
+    background-color: hsl(129, 61%, 20%);
+}
+
+/* for task history table */
+table {
+  width: 100%;
+  border-collapse: collapse; /* Merges double borders into a single line */
+}
+th, td {
+  border: 1px solid #1d5931;
+  padding: 0.5px;
+  text-align: center;
+}
+
+/* sticky button for clearing history button*/
+.clear-history-btn {
+   position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 100;
+  background-color: hsl(129, 61%, 28%);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}

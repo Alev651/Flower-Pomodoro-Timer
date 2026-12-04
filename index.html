@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flower Pomodoro Timer</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+     <h1 class="h1">Flower Pomodoro</h1>
+
+    <div class="row">
+      <div class="column left">
+        <div class="main">
+          <div class="timer-circle" id="timer">25:00</div>
+          <div class="control-buttons">
+            <!-- <button onclick="togglePauseResume()">Pause</button> -->
+            <button onclick="resetTimer()">Reset</button>
+            <button onclick="breakTimer()">Break</button>
+          </div>
+        </div>
+      </div>
+      <div class="column middle">
+       
+        <div class ="flex-container">
+
+            <!-- single line task input -->
+            <div>
+                <h2 class="h2">Task</h2>
+                <input type="text" id="taskInput" placeholder="Enter your task here" maxlength="25" />
+            </div>
+
+            <!-- start of radio buttons for work timer -->
+            <div class="radio">       
+            <input
+            class="radio__input"
+            type="radio"
+            value="5"
+            name="myRadio"
+            id="myRadio1"
+            />
+            <label class="radio__label" for="myRadio1">5</label>
+
+            <input
+            class="radio__input"
+            type="radio"
+            value="10"
+            name="myRadio"
+            id="myRadio2"
+            />
+            <label class="radio__label" for="myRadio2">10</label>
+
+
+            <input
+            class="radio__input"
+            type="radio"
+            value="15"
+            name="myRadio"
+            id="myRadio3"
+            />
+            <label class="radio__label" for="myRadio3">15</label>
+
+            <input
+            class="radio__input"
+            type="radio"
+            value="25" checked
+            name="myRadio"
+            id="myRadio4"
+            />
+            <label class="radio__label" for="myRadio4">25</label>
+            </div>
+
+            <div>
+                    <button class="control-button" id="startBtn" onclick="startButton()">Start</button>
+            </div>
+            
+
+        </div>
+        </div>
+        <div class="column right">
+                <h2 class="h2">Task History</h2>
+                <table id="taskHistoryTable">
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>Task</th>
+                        </tr>
+                    </thead>
+                    <tbody id="taskHistoryBody">
+                    </tbody>
+                </table>
+                
+
+            </div>
+
+        <!-- adding sticky button to delete task history -->
+        <div class="sticky-button">
+            <button class="clear-history-btn" onclick="clearTaskHistory()">Clear Tasks</button>
+        </div>
+        <script src="script.js"></script>
+
+    </body>
+
+</html>
