@@ -140,9 +140,11 @@ input:checked + .slider:before {
 
 /* css for input task text */
 input[type="text"]{
-    padding: 4px;
+    padding: 6px;
     border: 1px;
      border-radius: 30px;
+     font-weight: 300px;
+     font-family: "IBM Plex Mono", monospace;
      overflow: hidden;
 }
 

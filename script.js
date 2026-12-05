@@ -36,6 +36,8 @@ function formatTime(minutes, seconds) {
 }
 
 function resetTimer() {
+    var audio = new Audio("audioFiles/reset.mp3");
+    audio.play();
     clearInterval(timer);
     minutes = enteredTime || 25;
     seconds = 0;
@@ -67,6 +69,8 @@ function breakTimer() {
         document.getElementById('timer');
     timerElement.textContent =
         formatTime(minutes, seconds);
+    var audio = new Audio("audioFiles/breakTime.mp3");
+    audio.play();
     startTimer();
 }
 
@@ -95,9 +99,14 @@ function chooseTime() {
     icon.classList.replace('fa-play', 'fa-pause');
     clearInterval(timer);
     timer = setInterval(updateTimer, 1000);
+
+    var audio = new Audio("audioFiles/popStart.mp3");
+    audio.play();
   }
 
   function pauseTask() {
+    var audio = new Audio("audioFiles/popPause.mp3");
+    audio.play();
     isRunning = false;
     isPaused = true;
     const icon = document.getElementById('play');
