@@ -6,20 +6,32 @@
     <title>Flower Pomodoro Timer</title>
 
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&family=IBM+Plex+Mono:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;1,100;1,200;1,300;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
   </head>
 
   <body>
-     <h1 class="h1">Flower Pomodoro</h1>
+    <h1 class="h1">🌼Flower Pomodoro 🌼</h1>
 
     <div class="row">
       <div class="column left">
+        <div class="flex-container">
+          <div class="flower">
+          </div>
         <div class="main">
-          <div class="timer-circle" id="timer">25:00</div>
+          <div class="timer-layout" id="timer">25:00</div>
           <div class="control-buttons">
             <!-- <button onclick="togglePauseResume()">Pause</button> -->
-            <button onclick="resetTimer()">Reset</button>
-            <button onclick="breakTimer()">Break</button>
+            <button onclick="resetTimer()"><i id="reset" class="fa-solid fa-arrow-rotate-left"></i></button>
+            <button onclick="breakTimer()"><i id="break" class="fa-solid fa-mug-hot"></i></button>
           </div>
+          <label class="switch">
+          <input type="checkbox" id="breakToggle" onchange="toggleBreakTimer()">
+          <span class="slider round"></span>
+          </label>
+        </div>
         </div>
       </div>
       <div class="column middle">
@@ -73,7 +85,7 @@
             </div>
 
             <div>
-                    <button class="control-button" id="startBtn" onclick="startButton()">Start</button>
+                    <button class="play-button" id="startBtn" onclick="startButton()"><i id="play" class="fa-solid fa-play"></i></button>
             </div>
             
 
@@ -101,6 +113,5 @@
         </div>
         <script src="script.js"></script>
 
-    </body>
-
+      </body>
 </html>

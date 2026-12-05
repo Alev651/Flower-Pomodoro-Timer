@@ -1,65 +1,159 @@
 .h1{
-    color: green;
+    color: rgba(0, 128, 0, 0.673);
     text-align: center;
+    font-size: 50px;
 }
 .h2{
-    color: green;
+    color: rgba(0, 128, 0, 0.976);
     text-align: left;
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 700;
+    font-style: bold;
 }
 body {
     /* display: flex; */
     align-items: center;
     justify-content: center;
-    font-family: sans-serif;
+    font-family: "Cherry Bomb One",sans-serif;
     line-height: 1.5;
     min-height: 100vh;
     background: #cce7c9;
     flex-direction: column;
     margin: 10rem;
 }
+.flower{
+    background-image: url('flowerImages/sampleTest.png');
+    background-repeat: no-repeat;
+    background-attachment: absolute;
+    background-size: contain;
+    width: 300px;
+    height: 230px;
+     text-align: center;
+}
 /* for timer */
 .main {
-    background-color: #6cc7a4;
-    border-radius: 15px;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
-    padding: 10px 20px;
+    /* background-color: #6cc7a4; */
+    background-image: url('flowerImages/flowerPotTest.png');
+    background-repeat: no-repeat;
+    background-attachment: absolute;
+    background-size: contain;
+    padding: 1px 1px;
     transition: transform 0.2s;
-    width: 500px;
-    height: 400px;
+    width: 300px;
+    height: 230px;
     text-align: center;
 }
 
-.timer-circle {
-    border-radius: 50%;
-    width: 200px;
-    height: 200px;
-    margin: 20px auto;
+.timer-layout {
+    margin-top: 38px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 25px;
-    color: crimson;
-    border: 8px solid #3498db;
+    font-size: 55px;
+    color: rgb(255, 255, 255);
 }
 
 .control-buttons {
-    margin-top: 75px;
+    margin-top: 1px;
     display: flex;
     justify-content: space-evenly;
 }
 
 .control-buttons button {
-    background-color: hsl(129, 61%, 28%);
+    background-color: #c67b4a;
     color: #fff;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 5px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
     cursor: pointer;
+    font-size: 30px;
 }
 
-.control-buttons button:hover {
-    background-color: #266094;
+.play-button:hover ,.control-buttons button:hover {
+    background-color: #e35336;
     transition: background-color 0.3s;
+}
+
+/* adding slider toggle button for break timer from GeekstoGeeks css animation */
+.switch {
+  position: relative;
+  margin-bottom: 1px;
+  margin-right: 1px;
+  display: inline-block;
+  width: 45px;
+  height: 20px;
+
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #9f643c;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 15px;
+  width: 15px;
+  left: 2px;
+  bottom: 2px;
+  background-color: rgb(255, 255, 255);
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #E35336;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #E35336;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* css for input task text */
+input[type="text"]{
+    padding: 4px;
+    border: 1px;
+     border-radius: 30px;
+     overflow: hidden;
+}
+
+.play-button {
+    background-color: hsl(129, 61%, 28%);
+    color: #fff;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 40px;
 }
 
 /* for dividing webpage into two columns */
@@ -114,7 +208,15 @@ body {
 /* for task history table */
 table {
   width: 100%;
-  border-collapse: collapse; /* Merges double borders into a single line */
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;  
+  border: 1px solid #39534c; 
+  background-color: #b2c0ba9e;
+  overflow: hidden;
+  font-family: "IBM Plex Mono", monospace,sans-serif ;
+  font-weight: 300px;
+  font-style: normal;   
 }
 th, td {
   border: 1px solid #1d5931;
@@ -132,6 +234,7 @@ th, td {
   color: #fff;
   border: none;
   padding: 10px 20px;
-  border-radius: 5px;
+  border-radius: 30px;
+  font-family: "IBM Plex Mono", sans-serif;
   cursor: pointer;
 }

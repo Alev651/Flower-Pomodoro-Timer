@@ -35,25 +35,6 @@ function formatTime(minutes, seconds) {
     return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 }
 
-// function togglePauseResume() {
-//     const pauseResumeButton =
-//         document.querySelector('.control-buttons button');
-
-//     //adding toggle functionality for start button
-//     const startButton = document.getElementById("startBtn");   
-//     isPaused = !isPaused;
-
-//     if (isPaused) {
-//         clearInterval(timer);
-//         pauseResumeButton.textContent = 'Resume';
-//         startButton.textContent = 'Paused';
-//     } else {
-//         startTimer();
-//         pauseResumeButton.textContent = 'Pause';
-//         startButton.textContent = 'Start';
-//     }
-// }
-
 function resetTimer() {
     clearInterval(timer);
     minutes = enteredTime || 25;
@@ -66,14 +47,20 @@ function resetTimer() {
         document.getElementById('timer');
     timerElement.textContent =
         formatTime(minutes, seconds);
+    
+    // Reset the play/pause icon to play    
+    const icon = document.getElementById('play');
+    icon.classList.replace('fa-pause', 'fa-play');
 
-    const firstStartButton = document.getElementById("startBtn");
-    firstStartButton.textContent = 'Start';
 }
 
 function breakTimer() {
     clearInterval(timer);
-    minutes = 5;
+    if (document.getElementById('breakToggle').checked) {
+        minutes = 15;
+    } else {
+        minutes = 5;
+    }
     seconds = 0;
     isPaused = false;
     const timerElement =
@@ -81,6 +68,18 @@ function breakTimer() {
     timerElement.textContent =
         formatTime(minutes, seconds);
     startTimer();
+}
+
+//function to choose break time based on slide button selection
+function toggleBreakTimer() {
+    const breakToggle = document.getElementById('breakToggle');
+    if (breakToggle.checked) {
+        const icon = document.getElementById('break');
+        icon.classList.replace('fa-mug-hot', 'fa-bed');
+    } else {
+        const icon = document.getElementById('break');
+        icon.classList.replace('fa-bed', 'fa-mug-hot');
+    }
 }
 
 function chooseTime() {
@@ -92,7 +91,8 @@ function chooseTime() {
   function startTask() {
     isRunning = true;
     isPaused = false;
-    document.getElementById("startBtn").textContent = "Pause";
+    const icon = document.getElementById('play');
+    icon.classList.replace('fa-play', 'fa-pause');
     clearInterval(timer);
     timer = setInterval(updateTimer, 1000);
   }
@@ -100,18 +100,10 @@ function chooseTime() {
   function pauseTask() {
     isRunning = false;
     isPaused = true;
-    document.getElementById("startBtn").textContent = "Resume";
+    const icon = document.getElementById('play');
+    icon.classList.replace('fa-pause', 'fa-play');
     clearInterval(timer);
   }
-
-// function startButton() {
-//     chooseTime();
-//     addTask();
-//     startTimer();
-//     const startButton = document.getElementById("startBtn");
-//     startButton.textContent = 'Pause';
-//     isRunning = true;
-// }
 
 startBtn.addEventListener('click', function() {
     if (isRunning) {
