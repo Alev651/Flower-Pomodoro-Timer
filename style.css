@@ -22,9 +22,10 @@ body {
     margin: 10rem;
 }
 .flower{
-    background-image: url('flowerImages/sampleTest.png');
+    background-image: url('flowerImages/startingFrame.png');
     background-repeat: no-repeat;
     background-attachment: absolute;
+    border: 0px solid #cce7c9;
     background-size: contain;
     width: 300px;
     height: 230px;
@@ -33,15 +34,15 @@ body {
 /* for timer */
 .main {
     /* background-color: #6cc7a4; */
-    background-image: url('flowerImages/flowerPotTest.png');
+    background-image: url('flowerImages/flowerPot.png');
     background-repeat: no-repeat;
     background-attachment: absolute;
     background-size: contain;
-    padding: 1px 1px;
     transition: transform 0.2s;
     width: 300px;
     height: 230px;
     text-align: center;
+    border: 1px solid #cce7c9; 
 }
 
 .timer-layout {

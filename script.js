@@ -4,12 +4,17 @@ let seconds = 0;
 let isPaused = false;
 let isRunning = false;
 let enteredTime = null;
+let onBreak = false;
 let firstStart = true;
+let frameCounter = 6; //keeps track of frame indicator for flower animation (must match flowerFrames)
+var flowerFrames = 6; //keeps track of total flower frames
+let initialTimeInSeconds = 0; //keeps track of intial timer time
 
 function startTimer() {
     isRunning = true;
     isPaused = false;
     timer = setInterval(updateTimer, 1000);
+    initialTimeInSeconds =  minutes * 60 + seconds;
 }
 
 function updateTimer() {
@@ -20,14 +25,24 @@ function updateTimer() {
 
     if (minutes === 0 && seconds === 0) {
         clearInterval(timer);
+        var audio = new Audio("audioFiles/endTimerNotification.mp3");
+        audio.play();
+        isRunning = false;
         alert('Time is up! Take a break.');
     } else if (!isPaused) {
+           let minutesAndSeconds = minutes * 60 + seconds;
+        if (minutesAndSeconds ===  Math.round(initialTimeInSeconds * (frameCounter / flowerFrames )) ){
+            frameCounter--; 
+            console.log(minutesAndSeconds);
+            flowerAnimation();
+        }
         if (seconds > 0) {
             seconds--;
         } else {
             seconds = 59;
             minutes--;
         }
+        
     }
 }
 
@@ -36,14 +51,20 @@ function formatTime(minutes, seconds) {
 }
 
 function resetTimer() {
-    var audio = new Audio("audioFiles/reset.mp3");
-    audio.play();
+
+        var audio = new Audio("audioFiles/reset.mp3");
+        audio.play();
+
     clearInterval(timer);
     minutes = enteredTime || 25;
     seconds = 0;
     isPaused = false;
     isRunning = false;
     firstStart = true;
+    onBreak = false;
+    frameCounter = flowerFrames;
+
+    flowerAnimation(); //has if statement to reset animation to dirt
 
     const timerElement =
         document.getElementById('timer');
@@ -58,6 +79,7 @@ function resetTimer() {
 
 function breakTimer() {
     clearInterval(timer);
+    onBreak = true;
     if (document.getElementById('breakToggle').checked) {
         minutes = 15;
     } else {
@@ -70,6 +92,7 @@ function breakTimer() {
     timerElement.textContent =
         formatTime(minutes, seconds);
     var audio = new Audio("audioFiles/breakTime.mp3");
+
     audio.play();
     startTimer();
 }
@@ -99,6 +122,7 @@ function chooseTime() {
     icon.classList.replace('fa-play', 'fa-pause');
     clearInterval(timer);
     timer = setInterval(updateTimer, 1000);
+    initialTimeInSeconds =  minutes * 60 + seconds;
 
     var audio = new Audio("audioFiles/popStart.mp3");
     audio.play();
@@ -114,7 +138,7 @@ function chooseTime() {
     clearInterval(timer);
   }
 
-startBtn.addEventListener('click', function() {
+function startButton() {
     if (isRunning) {
         pauseTask();
     } else {
@@ -128,7 +152,7 @@ startBtn.addEventListener('click', function() {
             startTask();
         }
     }
-});
+};
 
 //adding task to the task history list
 function addTask() {
@@ -157,6 +181,41 @@ function addTask() {
 
     //clearing task input field
     document.getElementById('taskInput').value = '';
+    //saving table
+    saveTable()
+}
+
+function saveTable(){
+    const rows = document.querySelectorAll("#taskHistoryTable tbody tr");
+    const tableData = [];
+
+     rows.forEach(row => {
+      const cells = row.querySelectorAll("td");
+      tableData.push({
+        time: cells[0].innerText,
+        task: cells[1].innerText
+      });
+    });
+
+    localStorage.setItem("savedTableData", JSON.stringify(tableData));
+}
+
+function loadTable(){
+    const saveData =  localStorage.getItem("savedTableData");
+
+    if(!saveData){
+        return
+    }
+
+    const tableData = JSON.parse(saveData);
+    const tbody = document.querySelector("#taskHistoryTable tbody");
+    tbody.innerHTML = ""; // Clear existing rows
+
+    tableData.forEach(item => {
+      const row = `<tr><td>${item.time}</td><td>${item.task}</td></tr>`;
+      tbody.innerHTML += row;
+    });
+
 }
 
 function clearTaskHistory() {
@@ -164,4 +223,29 @@ function clearTaskHistory() {
     while (tableBody.firstChild) {
         tableBody.removeChild(tableBody.firstChild);
     }
+
+    localStorage.removeItem('savedTableData');
 }
+
+function flowerAnimation(){
+    if(firstStart){
+        let img = document.getElementById("flower");
+        img.style.backgroundImage = `url(flowerImages/startingFrame.png)`;
+    } 
+
+    else if(!onBreak){
+    var flowerImages = ["flowerImages/flower1.png","flowerImages/flower2.png","flowerImages/flower3.png","flowerImages/flower4.png", "flowerImages/flower5.png", "flowerImages/flower6.png"];
+    let img = document.getElementById("flower");
+    console.log("flower: ", flowerFrames-frameCounter-1);
+    
+    img.style.backgroundImage = `url(${flowerImages[flowerFrames-frameCounter-1]})`;
+    }
+    if(onBreak){
+        let img = document.getElementById("flower");
+        img.style.backgroundImage = `url(flowerImages/goneFishin.png)`;
+    }
+}
+
+//loads data when opening site
+ window.addEventListener("DOMContentLoaded", loadTable);
+ window.addEventListener("pageshow", loadTable);
