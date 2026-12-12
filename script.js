@@ -6,10 +6,13 @@ let isRunning = false;
 let enteredTime = null;
 let onBreak = false;
 let firstStart = true;
-let frameCounter = 6; //keeps track of frame indicator for flower animation (must match flowerFrames)
-var flowerFrames = 6; //keeps track of total flower frames
-let initialTimeInSeconds = 0; //keeps track of intial timer time
+let frameCounter = 6;
+var flowerFrames = 6;
+let initialTimeInSeconds = 0;
 
+/**
+ * Main method of running timer for the first time
+ */
 function startTimer() {
     isRunning = true;
     isPaused = false;
@@ -17,12 +20,17 @@ function startTimer() {
     initialTimeInSeconds =  minutes * 60 + seconds;
 }
 
+/**
+ * Function that handles timer logic.
+ * Also handles flower animation logic. 
+ */
 function updateTimer() {
     const timerElement =
         document.getElementById('timer');
     timerElement.textContent = 
         formatTime(minutes, seconds);
 
+        //end of timer function
     if (minutes === 0 && seconds === 0) {
         clearInterval(timer);
         var audio = new Audio("audioFiles/endTimerNotification.mp3");
@@ -31,6 +39,8 @@ function updateTimer() {
         alert('Time is up! Take a break.');
     } else if (!isPaused) {
            let minutesAndSeconds = minutes * 60 + seconds;
+
+        //Calculates when the frames for the flower animation to change
         if (minutesAndSeconds ===  Math.round(initialTimeInSeconds * (frameCounter / flowerFrames )) ){
             frameCounter--; 
             console.log(minutesAndSeconds);
@@ -46,10 +56,16 @@ function updateTimer() {
     }
 }
 
+/**
+ * Function for formatting timer in 00:00 format
+ */
 function formatTime(minutes, seconds) {
     return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 }
 
+/**
+ * Resets all variables back and clears timer interval.
+ */
 function resetTimer() {
 
         var audio = new Audio("audioFiles/reset.mp3");
@@ -77,6 +93,9 @@ function resetTimer() {
 
 }
 
+/**
+ * Handles setting a 'break' time of 5 or 15 minutes from 'break' button.
+ */
 function breakTimer() {
     clearInterval(timer);
     onBreak = true;
@@ -97,7 +116,9 @@ function breakTimer() {
     startTimer();
 }
 
-//function to choose break time based on slide button selection
+/**
+ * function to choose break time based on slide button selection.
+ */ 
 function toggleBreakTimer() {
     const breakToggle = document.getElementById('breakToggle');
     if (breakToggle.checked) {
@@ -109,13 +130,20 @@ function toggleBreakTimer() {
     }
 }
 
+/**
+ * Radio button of minutes sets the timer time
+ */
 function chooseTime() {
     const selectedValue = document.querySelector('input[name="myRadio"]:checked')?.value;
     minutes = parseInt(selectedValue);
     seconds = 0;
     enteredTime = minutes;
 }
-  function startTask() {
+
+/**
+ * Used for continuing an already started timer.
+ */
+function startTask() {
     isRunning = true;
     isPaused = false;
     const icon = document.getElementById('play');
@@ -128,7 +156,10 @@ function chooseTime() {
     audio.play();
   }
 
-  function pauseTask() {
+/**
+ * Pauses timer and changes icons back to 'play'
+ */
+function pauseTask() {
     var audio = new Audio("audioFiles/popPause.mp3");
     audio.play();
     isRunning = false;
@@ -138,6 +169,10 @@ function chooseTime() {
     clearInterval(timer);
   }
 
+/**
+ * Main function for handling starting and stopping
+ *  the timer without resetting it.
+ */  
 function startButton() {
     if (isRunning) {
         pauseTask();
@@ -154,19 +189,20 @@ function startButton() {
     }
 };
 
-//adding task to the task history list
+/**
+ * Adding task to the task history list. Also takes timestamp of task being started.
+ * Adds row to localStorage at the end for automatic saving.
+ */ 
 function addTask() {
-    //grabbing time when task is started
     const currentTime = new Date();
     const formattedTime = currentTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    //grabbing task input value
+
     const taskInput = document.getElementById('taskInput').value;
 
-    //grabbing the table body to add a new row
+
     const tableBody = document.getElementById('taskHistoryBody');
     const newRow = tableBody.insertRow();
 
-    //adding task input to new row
     const taskCell = newRow.insertCell(0);
     taskCell.textContent = formattedTime;
 
@@ -185,6 +221,9 @@ function addTask() {
     saveTable()
 }
 
+/**
+ * Handles saving Table to local storage
+ */
 function saveTable(){
     const rows = document.querySelectorAll("#taskHistoryTable tbody tr");
     const tableData = [];
@@ -200,9 +239,14 @@ function saveTable(){
     localStorage.setItem("savedTableData", JSON.stringify(tableData));
 }
 
+/**
+ * Handles loading the table back onto website from localStorage
+ * 
+ */
 function loadTable(){
     const saveData =  localStorage.getItem("savedTableData");
 
+    //returns nothing if no data
     if(!saveData){
         return
     }
@@ -218,6 +262,9 @@ function loadTable(){
 
 }
 
+/**
+ * Works with 'Clear Tasks' button to erase task list from view and localStorage
+ */
 function clearTaskHistory() {
     const tableBody = document.getElementById('taskHistoryBody');
     while (tableBody.firstChild) {
@@ -227,6 +274,9 @@ function clearTaskHistory() {
     localStorage.removeItem('savedTableData');
 }
 
+/**
+ * If and else statements to check which flower frame to use appropiately
+ */
 function flowerAnimation(){
     if(firstStart){
         let img = document.getElementById("flower");
